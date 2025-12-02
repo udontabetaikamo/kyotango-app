@@ -1,14 +1,23 @@
 import streamlit as st
 import os
 import json
+import time # timeがないとエラーになることがあるので念のため
 
-# --- クラウド公開用：Secretsから認証ファイルを作成する魔法のコード ---
+# =============== 这里的（ここから） ===============
+# クラウド公開用：Secretsから認証ファイルを作成する魔法のコード
+# これがないと、ネット上でGoogleログイン機能が動きません
 if "gcp_service_account" in st.secrets:
-    # 既にファイルがある場合は上書きしない（ローカル開発用）
+    # ファイルが存在しない場合のみ作成（上書き防止）
     if not os.path.exists("credentials.json"):
         with open("credentials.json", "w") as f:
+            # Secretsの中身をJSONファイルとして書き出す
             json.dump(dict(st.secrets["gcp_service_account"]), f)
-# -------------------------------------------------------------
+# =============== 这里的（ここまで）を追加 ===============
+
+# ↓ 元々のコードの続き...
+import random
+from streamlit_folium import st_folium
+# ... (以下変更なし)
 
 # ... 以下、元々の import ... から続く 
 
