@@ -1,3 +1,17 @@
+import streamlit as st
+import os
+import json
+
+# --- クラウド公開用：Secretsから認証ファイルを作成する魔法のコード ---
+if "gcp_service_account" in st.secrets:
+    # 既にファイルがある場合は上書きしない（ローカル開発用）
+    if not os.path.exists("credentials.json"):
+        with open("credentials.json", "w") as f:
+            json.dump(dict(st.secrets["gcp_service_account"]), f)
+# -------------------------------------------------------------
+
+# ... 以下、元々の import ... から続く 
+
 # --- Imports ---
 import streamlit as st
 import random
